@@ -23,7 +23,13 @@
     4. 🧺 **Closed under indexed unions:**
       $$\forall I \in u\,\forall f : I \to u\,\exists w \in u\,\Big(w = \bigcup_{i \in I} f(i)\Big)$$
 
-    > The Lean code uses this set-function form (`IsFamUnionClosedFO`).
+        > The Lean code uses this set-function form (`IsFamUnionClosedFO`): for every $A \in U$ and every set $f$ such that
+        > - $\forall p \in f\,\exists a \in A\,\exists b \in U\,(p = (a, b))$
+        > - $\forall a \in A\,\exists b \in U\,\exists p \in f\,(p = (a, b))$
+        > - $\forall a, b_1, b_2, p_1, p_2\,\big(p_1 \in f \land p_2 \in f \land p_1 = (a, b_1) \land p_2 = (a, b_2) \to b_1 = b_2\big)$
+        >
+        > there exists $W \in U$ such that
+        > $$\forall w\,\big(w \in W \leftrightarrow \exists a \in A\,\exists X \in U\,(\exists p \in f\,(p = (a, X)) \land w \in X)\big)$$
 
 ---
 
