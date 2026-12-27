@@ -5,8 +5,10 @@
 ### 📝 Notation shorthand
 * **Subset:** $x \subseteq y \iff \forall z\,(z \in x \to z \in y)$
 * **Unordered pair:** $p = \{a, b\} \iff \forall z\,(z \in p \leftrightarrow z = a \lor z = b)$
+* **Ordered pair (Kuratowski):** $(a, b) = \{\{a\}, \{a, b\}\}$
 * **Union:** $u = \bigcup x \iff \forall z\,(z \in u \leftrightarrow \exists y \in x\,(z \in y))$
 * **Powerset:** $p = \mathcal{P}(x) \iff \forall y\,(y \in p \leftrightarrow y \subseteq x)$
+* **Function:** $f : x \to y$ is a set of ordered pairs $(a, b)$ with $a \in x$, $b \in y$, and exactly one $b$ for each $a \in x$
 * **Equinumerous:** $x \approx y$ means there exists a bijection $f : x \to y$
 * **Grothendieck universe:** $\mathrm{GU}(u)$ means "A set $u$ is a **Grothendieck universe** if":
     1. 🔄 **Transitive:**
@@ -18,9 +20,10 @@
     3. 📦 **Closed under powersets:**
       $$\forall x \in u\,\exists p \in u\,(p = \mathcal{P}(x))$$
 
-    4. 🧺 **Closed under indexed unions** (for any functional formula $\varphi$):
-      $$\forall i, y_1, y_2\,(\varphi(i, y_1) \land \varphi(i, y_2) \to y_1 = y_2)$$
-      $$\to \forall I \in u\,\Big((\forall i \in I\,\exists y \in u\,\varphi(i, y)) \to \exists w \in u\,\forall z\,\big(z \in w \leftrightarrow \exists i \in I\,\exists y\,(\varphi(i, y) \land z \in y)\big)\Big)$$
+    4. 🧺 **Closed under indexed unions:**
+      $$\forall I \in u\,\forall f : I \to u\,\exists w \in u\,\Big(w = \bigcup_{i \in I} f(i)\Big)$$
+
+    > The Lean code uses this set-function form (`IsFamUnionClosedFO`).
 
 ---
 
@@ -37,7 +40,7 @@
 4. 🧺 **Union**
    $$\forall x\,\exists u\,\forall z\,\big(z \in u \leftrightarrow \exists y \in x\,(z \in y)\big)$$
 
-5. 🔄 **Replacement** (schema over functional formulas $\varphi$)
+5. 🔄 **Replacement** (schema over formulas $\varphi$, which may have extra parameters; $b$ is not free in $\varphi$)
    $$\forall x, y_1, y_2\,\big(\varphi(x, y_1) \land \varphi(x, y_2) \to y_1 = y_2\big) \to \forall a\,\exists b\,\forall y\,\big(y \in b \leftrightarrow \exists x \in a\,\varphi(x, y)\big)$$
 
 ### 📐 Additional ZFC axioms
@@ -52,10 +55,10 @@
 
 9. ☝️ **Choice (AC)**
    $$\forall X\,\Big(\big(\forall x \in X\,\exists y\,(y \in x)\big) \to \exists f\,\text{a choice function on } X\Big)$$
-   (i.e. $f$ is a set of ordered pairs $(x, y)$ with exactly one $y \in x$ for each $x \in X$.)
+   (i.e. $f$ is a set of ordered pairs such that for each $x \in X$ there is exactly one pair $(x, y) \in f$, and that $y$ belongs to $x$.)
 
 ### 🪐 Universe axioms
-10. 🌟 **Tarski's Axiom** — for every set $s$, there exists a set $u$ such that:
+10. 🌟 **Tarski's Axiom**: for every set $s$, there exists a set $u$ such that:
       1. 📍 **Contains $s$:**
         $$s \in u$$
 
@@ -77,9 +80,20 @@
 
 * 🧱 **CoreZF** = Extensionality + Regularity + Pairing + Union + Replacement
 * 📐 **ZFC** = CoreZF + Empty Set + Powerset + Infinity + Choice
-* 🪐 **Tarski–Grothendieck (TG)** = CoreZF + Tarski's Axiom
-  *(Empty Set, Powerset, Infinity, and Choice are all theorems — assuming a nonempty domain for Empty Set.)*
-* 🌌 **Grothendieck (Minimal ZFCU)** = CoreZF + Choice + Grothendieck's Universe Axiom
-  *(Empty Set, Powerset, and Infinity are theorems — assuming a nonempty domain — while Choice is still needed.)*
-* 📚 **Standard ZFCU** = ZFC + Grothendieck's Universe Axiom
-  *(Equivalent to TG and Minimal ZFCU; just the standard textbook presentation.)*
+
+Then there are 3 equivalent set theories (assuming a nonempty domain):
+
+* The one based on the axiom Tarski published in 1938 while studying inaccessible cardinals:
+
+  🪐 **Tarski–Grothendieck (TG)** = CoreZF + Tarski's Axiom
+  *(Empty Set, Powerset, Infinity, and Choice are all theorems.)*
+
+* The one using the universes that Grothendieck introduced independently in the 1950s–60s <sub>while developing category theory and algebraic geometry (in *SGA 4*), to talk cleanly about "large" collections—like the category of all sets, groups, or sheaves—as objects inside a bigger universe, avoiding size paradoxes</sub>:
+
+  📚 **Standard ZFCU** = ZFC + Grothendieck's Universe Axiom
+  *(The standard textbook presentation.)*
+
+* And because Standard ZFCU has redundant axioms, we can reduce it to:
+
+  🌌 **Grothendieck (Minimal ZFCU)** = Extensionality + Regularity + Replacement + Choice + Grothendieck's Universe Axiom
+  *(Empty Set, Pairing, Union, Powerset, and Infinity are theorems.)*
