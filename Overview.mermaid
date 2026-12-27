@@ -1,0 +1,99 @@
+flowchart TB
+    %% **Legend:**
+    %% - **Solid arrows (`──▶`, `◀──▶`)**: Already implemented and proved in the current files.
+    %% - **Dashed arrows (`-.-▶`, `◀-.-▶`)**: Planned in Phases 1–5 of the merged roadmap.
+
+    %% Styling
+    classDef tgEq fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
+    classDef partial fill:#fff8e1,stroke:#f57f17,stroke-width:2px,color:#e65100
+    classDef subTG fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1
+    classDef foPlan fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px,stroke-dasharray:5 5,color:#4a148c
+    classDef model fill:#eceff1,stroke:#455a64,stroke-width:2px,color:#263238
+
+    %% =========================================================
+    %% 1. EQUIVALENT 2ND-ORDER TG CLUSTER (under Nonempty S)
+    %% =========================================================
+    subgraph TG_Cluster["2nd-Order TG Equivalence Class (All Equivalent given Nonempty S)"]
+        direction TB
+        TG["TG S<br/>(CoreZF + TarskisAxiom)"]:::tgEq
+        Mizar["CoreZF + MizarTarskiA<br/>(∃ Z ∈ M covering 𝒫(X))"]:::tgEq
+        Meta["CoreZF + MetamathGroth<br/>(ax-groth regrouping)"]:::tgEq
+        GrothHO["CoreZF + ∀ N, ∃ U ∋ N,<br/>IsGrothendieckUniverseHO U"]:::tgEq
+        Egal["EgalHOTG S<br/>(UnivOf, InInduction, Eps)"]:::tgEq
+        Coq["CoqVerimathTG S<br/>(GU, UPair, InInduction)"]:::tgEq
+        EgalTarski["CoreZF + EgalTarskiA_HO<br/>(EquinumerousHO)"]:::tgEq
+        MizarGroth["CoreZF + ∀ A, ∃ U,<br/>IsMizarGrothendieckOf A U (FO)"]:::tgEq
+        TypeEq["CoreZF + ∀ s, ∃ U ∋ s,<br/>IsTarskiUniverseTypeEquiv U"]:::tgEq
+
+        TG <-->|"TG_iff_mizar"| Mizar
+        Mizar <-->|"metamath_iff_mizar"| Meta
+        TG <-->|"TG_iff_universes [Nonempty]"| GrothHO
+        TG <-->|"TG_iff_egal [Nonempty]"| Egal
+        Egal <-->|"toCoq / toEgal"| Coq
+        TG <-.->|"Phase 2: TG_iff_coq"| Coq
+
+        Egal -->|"tarskiA"| EgalTarski
+        Mizar <-.->|"Phase 2: equip_iff_equipHO"| EgalTarski
+        TG <-.->|"Phase 2: TG_iff_mizarGrothendieck<br/>(via zfClosed_FO_to_HO)"| MizarGroth
+        TG <-.->|"Phase 2: TG_iff_typeEquiv<br/>(via TypeBijection)"| TypeEq
+    end
+
+    %% =========================================================
+    %% 2. FELIX (NEEDS INDUCTION FOR CONVERSE)
+    %% =========================================================
+    Felix["FelixHOTG S<br/>(Opaque pair/fst/snd, choice,<br/>UnivOf — NO InInduction/Regularity)"]:::partial
+
+    Egal -->|"toFelix"| Felix
+    Felix -.->|"toEgal (needs external InInduction S)<br/>Phase 2: check strictness without InInd"| Egal
+
+    %% =========================================================
+    %% 3. CALIBRATED / WEAKER 2ND-ORDER THEORIES
+    %% =========================================================
+    subgraph Weaker_2nd["Sub-TG Hierarchy (2nd-Order Replacement)"]
+        direction TB
+        ConLeche["ConLecheOmegaChain S<br/>(CoreZF + Powerset + ω-chain of<br/>GrothendieckHO universes)"]:::subTG
+        ZFC["ZFC S<br/>(CoreZF + Empty + Powerset<br/>+ Infinity + AxiomOfChoice)"]:::subTG
+        CoreZF["CoreZF S<br/>(Ext, Reg, Pair, Union,<br/>2nd-order Replacement)<br/>*Already proves Choice & Sep*"]:::subTG
+
+        ConLeche -.->|"Phase 2: toZFC"| ZFC
+        ZFC -->|"extends"| CoreZF
+    end
+
+    TG -->|"toConLeche [Nonempty]"| ConLeche
+    TG -->|"toZFC [Nonempty]"| ZFC
+    ConLeche -. "Phase 5: ConLeche ⊬ TG" .-x TG
+    ZFC -. "Phase 5: ZFC ⊬ TG" .-x TG
+
+    %% =========================================================
+    %% 4. PLANNED FIRST-ORDER LAYER (Logic/* & TG/FOTG.lean)
+    %% =========================================================
+    subgraph FO_Layer["Planned First-Order Layer (Phases 3 & 4)"]
+        direction TB
+        TG_FO["TG_FO S<br/>(CoreZF_FO + TarskisAxiom)"]:::foPlan
+        FOTG["FOTG S<br/>(CoreZF_FO + MizarTarskiA)"]:::foPlan
+        ZFC_FO["ZFC_FO S<br/>(CoreZF_FO + Empty + Powerset<br/>+ Infinity + AxiomOfChoice)"]:::foPlan
+        CoreZF_FO["CoreZF_FO S<br/>(ReplacementFO via Formula)<br/>*Does NOT prove Choice*"]:::foPlan
+
+        TG_FO <-->|"Phase 4: TG_FO_iff_FOTG"| FOTG
+        ZFC_FO -->|"extends"| CoreZF_FO
+        TG_FO -->|"extends"| CoreZF_FO
+    end
+
+    TG -.->|"Phase 4: toTG_FO<br/>(converse needs FormulaRepresentable)"| TG_FO
+    ZFC -.->|"Phase 4: toZFC_FO"| ZFC_FO
+    CoreZF -.->|"Phase 4: toCoreZF_FO"| CoreZF_FO
+
+    %% =========================================================
+    %% 5. CONCRETE MODELS (Mathlib/ZFSet.lean)
+    %% =========================================================
+    subgraph Models["Mathlib Models"]
+        direction TB
+        ZFSetM["ZFSet.{v}"]:::model
+        ZFSetUp["ZFSet.{v+1}"]:::model
+        Vk["InUniv (ZFSet.vonNeumann κ.ord)<br/>(Subtype model V_κ)"]:::model
+
+        ZFSetM -->|"zfset_ZFC"| ZFC
+        ZFSetM -->|"zfset_TG (if ∀c, ∃κ>c, Inacc κ)"| TG
+        ZFSetUp -->|"zfset_has_universe"| GrothHO
+        Vk -.->|"Phase 5: ZFC + ¬TG (least κ₀)<br/>& ConLeche + ¬TG"| ConLeche
+    end
