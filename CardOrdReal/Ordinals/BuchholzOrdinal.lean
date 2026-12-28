@@ -5,7 +5,7 @@ Computable **Buchholz `ψ` ordinal collapsing notation**,
 inspired by `vihdzp/ordinal-notation` (`Notations/Buchholz.lean`).
 
 Goes **far past** `CantorOrdinal` (`ε₀`) and `VeblenOrdinal` (`Γ₀`),
-all the way to the Takeuti-Feferman-Buchholz ordinal `ψ₀(Ω_ω)`!
+all the way to Buchholz's ordinal `ψ₀(Ω_ω)`!
 
 Syntax (Buchholz's `OT`):
 - `zero` represents `0`
@@ -22,7 +22,7 @@ Key examples (under Buchholz's 1986 `ψ`, closed under `+` and `ψ`, where
 - `ψ₀(Ω₁ + 1) = ε₀ * ω`
 - `ψ₀(Ω₁ + Ω₁) = ε₁`
 - `ψ₀(Ω₁ * ω) = ε_ω`
-- `ψ₀(Ω₂) = ψ₀(Ω₂)` (collapses the second uncountable cardinal to a countable ordinal!)
+- `ψ₀(Ω₂)` = the Bachmann-Howard ordinal
 - `ψ₁(0) = Ω₁` (first uncountable cardinal!)
 - `ψ₂(0) = Ω₂` (second uncountable cardinal!)
 -/

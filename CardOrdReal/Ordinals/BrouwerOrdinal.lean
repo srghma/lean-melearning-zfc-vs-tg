@@ -1,7 +1,7 @@
 /-!
 # BrouwerOrdinal
 
-Constructive countable ordinals (`< ω₁ᶜᴷ`, the Church-Kleene ordinal),
+Constructive countable ordinals (`< ω₁`; below `ω₁ᶜᴷ` if all sequences are computable),
 related to `robdockins/ordinals` (which uses arbitrary-branching Plump/Aczel trees).
 
 Notice: no `Quotient`, no universe bump (`BOrd : Type`), and `lim` takes a

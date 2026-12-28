@@ -4,7 +4,8 @@
 Formal statements of the **Kunen Inconsistency** and **Berkeley Cardinals**
 in pure type theory / membership structures, inspired by:
 - `TearGosling/large_cardinal_openquestions` (Kunen inconsistency)
-- `hzyhhzy/large-cardinal-research` (Berkeley cardinals inconsistent with ZF)
+- `hzyhhzy/large-cardinal-research` (Berkeley cardinals reported inconsistent with ZF,
+  Dec 2026; not yet peer reviewed)
 
 Uses full first-order syntax (`FOFormula`) and relativized satisfaction (`evalIn`),
 requires `κ`/`δ` to be ordinals (`IsOrd`), and parameterizes `ElemEmbIn` by the
@@ -95,7 +96,8 @@ def HasReinhardt (M : SetModel.{u}) : Prop :=
   ∃ (e : ElemEmb M) (κ : M.V), IsCritIn M (fun _ => True) e κ
 
 /--
-**Berkeley cardinal** `δ` (stronger than Reinhardt; inconsistent with ZF):
+**Berkeley cardinal** `δ` (stronger than Reinhardt; reported inconsistent with ZF).
+Here `j` is external; this matches the set-theoretic notion when `M` has full replacement:
 `δ` is an ordinal such that for every transitive set `T` containing `δ`,
 and every `α ∈ δ`, there is a nontrivial elementary embedding `j : (T, ∈) → (T, ∈)`
 (elementary **in `T`**) whose ordinal critical point `κ` satisfies `α ∈ κ ∈ δ`.
@@ -110,10 +112,19 @@ def IsBerkeley (M : SetModel.{u}) (δ : M.V) : Prop :=
               IsCritIn M (fun x => M.mem x T) e κ ∧ M.mem α κ ∧ M.mem κ δ
 
 /--
-Statement of **Kunen's Inconsistency Theorem**:
-in any model satisfying ZFC, there is NO Reinhardt cardinal.
+Second-order replacement: the image of a set under ANY map `M.V → M.V` is a set.
+-/
+def HasFullReplacement (M : SetModel.{u}) : Prop :=
+  ∀ (F : M.V → M.V) (a : M.V), ∃ b : M.V, ∀ y : M.V,
+    M.mem y b ↔ ∃ x : M.V, M.mem x a ∧ F x = y
+
+/--
+Statement of **Kunen's Inconsistency Theorem** (second-order form):
+a model of ZFC with full replacement has NO Reinhardt cardinal.
+Full replacement is needed: `HasReinhardt` uses an external `j`, and e.g. if `0#`
+exists then `L ⊨ ZFC` has a nontrivial elementary `j : L → L`.
 -/
 def KunenInconsistency (M : SetModel.{u}) (SatisfiesZFC : SetModel.{u} → Prop) : Prop :=
-  SatisfiesZFC M → ¬ HasReinhardt M
+  SatisfiesZFC M → HasFullReplacement M → ¬ HasReinhardt M
 
 end LargeCardinals
