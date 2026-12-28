@@ -10,7 +10,17 @@ namespace MiniOrdinal
 
 universe u v
 
-/-- A well-order relation: strict total order + well-foundedness. -/
+/--
+A well-order relation: strict total order + well-foundedness.
+
+Acc r x means no infinite descending chain (including cycles and self-loops) reaches some x
+
+    to prove `Acc r x` one has to prove that all `y`s that are smaller than x `r y x` are accessible `Acc r y`
+
+WellFounded r means no infinite descending chains for all elements, but allows shapes tree-shapes.
+
+IsWellOrder disallows tree-shapes/only single line chain is allowed
+-/
 class IsWellOrder (α : Type u) (r : α → α → Prop) : Prop where
   irrefl : ∀ a, ¬ r a a
   trans : ∀ {a b c}, r a b → r b c → r a c
