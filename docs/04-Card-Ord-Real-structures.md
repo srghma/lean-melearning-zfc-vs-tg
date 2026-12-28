@@ -11,7 +11,7 @@ Each section states what the Lean code defines. $\mathcal{U}_u$ denotes `Type u`
 ```math
 \alpha \approx \beta \iff \exists\, e:\alpha \xrightarrow{\ \sim\ } \beta, \qquad \mathsf{Card}_u := \mathcal{U}_u/\!\approx\ :\ \mathcal{U}_{u+1}, \qquad \#\alpha := [\alpha]
 ```
-> 💡 **Meaning:** Two types have the same "size" ($\alpha \approx \beta$) if there is a bijection between them. Cardinals at universe level $u$ are equivalence classes of types in $\mathcal{U}_u$, which live one universe higher ($\mathcal{U}_{u+1}$). $\#\alpha$ denotes the cardinality of $\alpha$.
+> 💡 **Meaning:** Two types have the same "size" ($\alpha \approx \beta$) if there is a bijection between them. Cardinals at universe level $u$ are equivalence classes of types in $`\mathcal{U}_u`$, which live one universe higher ($`\mathcal{U}_{u+1}`$). $`\#\alpha`$ denotes the cardinality of $\alpha$.
 
 ```math
 0=\#\varnothing,\quad 1=\#\mathbf{1},\quad 2=\#\mathsf{Bool},\quad \aleph_0=\#\mathbb{N}
@@ -21,7 +21,8 @@ Each section states what the Lean code defines. $\mathcal{U}_u$ denotes `Type u`
 ```math
 \#\alpha+\#\beta=\#(\alpha\sqcup\beta),\qquad \#\alpha\cdot\#\beta=\#(\alpha\times\beta),\qquad \#\alpha^{\#\beta}=\#(\beta\to\alpha)
 ```
-> 💡 **Meaning:** Cardinal arithmetic lifts type constructors: addition is disjoint union ($\sqcup$), multiplication is Cartesian product ($\times$), and exponentiation $\#\alpha^{\#\beta}$ is the type of functions from $\beta$ to $\alpha$.
+
+> 💡 **Meaning:** Cardinal arithmetic lifts type constructors: addition is disjoint union ($\sqcup$), multiplication is Cartesian product ($\times$), and exponentiation $`\#\alpha^{\#\beta}`$ is the type of functions from $\beta$ to $\alpha$.
 
 ```math
 \sum_{i:\iota} f(i)=\#\Big(\Sigma_{i:\iota} f(i)\Big),\qquad \prod_{i:\iota} f(i)=\#\Big(\Pi_{i:\iota} f(i)\Big)
