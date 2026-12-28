@@ -5,8 +5,8 @@
 2. **Section header placement:**
    - `TG/Universes.lean` ends with `/-! ### TG ⇒ Egal HOTG (least universes) and ⇒ the ω-chain -/` right above `exists_least_universe`, while `toEgal` and `toConLeche` were split into `TG/Formalizers.lean`.
    - `Egal/WellOrdering.lean` carries the header `/-! ### Egal HOTG ⇒ Tarski's Axiom A, and the equivalence of the formalizations -/`, which originally introduced the whole equivalence file.
-3. **Umbrella module (`LeanMelearningZfcVsTg.lean`):**
-   - It only imports `Basic.Examples` and `Mathlib.ZFSet`. All other 17 modules are currently pulled in transitively via `Mathlib.ZFSet` → `TG.Grothendieck` → `Egal.Conversions`, so everything gets built by `defaultTargets`, though listing the top-level modules (`Formalizations.Bridges`, `Egal.Conversions`, `TG.Formalizers`, `Derived.Lemmas`, etc.) explicitly in `LeanMelearningZfcVsTg.lean` would make the root file less fragile.
+3. **Umbrella module (`ZfcVsTg.lean`):**
+   - It only imports `Basic.Examples` and `Mathlib.ZFSet`. All other 17 modules are currently pulled in transitively via `Mathlib.ZFSet` → `TG.Grothendieck` → `Egal.Conversions`, so everything gets built by `defaultTargets`, though listing the top-level modules (`Formalizations.Bridges`, `Egal.Conversions`, `TG.Formalizers`, `Derived.Lemmas`, etc.) explicitly in `ZfcVsTg.lean` would make the root file less fragile.
 4. **Implicit `[Nonempty S]` on `TG.pow` / `TG.mem_pow`:**
    - Because `TG/Core.lean` puts `variable (t : TG S) [Nonempty S]` at the top of `namespace TG` (matching `SetTheoryAdditions.lean`), `TG.pow` and `TG.mem_pow` pick up `[Nonempty S]` even though `TG.powerset` in `Basic/Axioms.lean` does not need it. Every current caller already has `[Nonempty S]`, so nothing breaks, but `pow` and `mem_pow` can omit `[Nonempty S]` if you ever call them without it.
 

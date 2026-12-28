@@ -1,4 +1,4 @@
-import LeanMelearningZfcVsTg.Basic.Predicates
+import ZfcVsTg.Basic.Predicates
 
 universe u
 

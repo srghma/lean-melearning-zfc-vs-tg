@@ -1,9 +1,9 @@
 name = "lean-melearning-zfc-vs-tg"
 version = "0.1.0"
-defaultTargets = ["LeanMelearningZfcVsTg"]
+defaultTargets = ["ZfcVsTg"]
 
 [[lean_lib]]
-name = "LeanMelearningZfcVsTg"
+name = "ZfcVsTg"
 
 [[require]]
 name = "mathlib"

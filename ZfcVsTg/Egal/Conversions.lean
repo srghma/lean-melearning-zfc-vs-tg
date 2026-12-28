@@ -1,11 +1,11 @@
-import LeanMelearningZfcVsTg.Egal.Universes
-import LeanMelearningZfcVsTg.Egal.Core
-import LeanMelearningZfcVsTg.TG.Core
-import LeanMelearningZfcVsTg.TG.Formalizers
-import LeanMelearningZfcVsTg.Derived.Lemmas
-import LeanMelearningZfcVsTg.Formalizations.Bridges
-import LeanMelearningZfcVsTg.Formalizations.Signatures
-import LeanMelearningZfcVsTg.Basic.Closure
+import ZfcVsTg.Egal.Universes
+import ZfcVsTg.Egal.Core
+import ZfcVsTg.TG.Core
+import ZfcVsTg.TG.Formalizers
+import ZfcVsTg.Derived.Lemmas
+import ZfcVsTg.Formalizations.Bridges
+import ZfcVsTg.Formalizations.Signatures
+import ZfcVsTg.Basic.Closure
 
 universe u
 

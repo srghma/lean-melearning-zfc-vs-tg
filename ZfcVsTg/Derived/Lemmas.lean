@@ -1,5 +1,5 @@
-import LeanMelearningZfcVsTg.Basic.Axioms
-import LeanMelearningZfcVsTg.Basic.Closure
+import ZfcVsTg.Basic.Axioms
+import ZfcVsTg.Basic.Closure
 
 universe u
 

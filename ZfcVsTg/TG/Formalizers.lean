@@ -1,5 +1,5 @@
-import LeanMelearningZfcVsTg.TG.Universes
-import LeanMelearningZfcVsTg.Formalizations.Signatures
+import ZfcVsTg.TG.Universes
+import ZfcVsTg.Formalizations.Signatures
 
 universe u
 

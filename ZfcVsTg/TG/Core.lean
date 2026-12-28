@@ -1,5 +1,5 @@
-import LeanMelearningZfcVsTg.Derived.CoreZF
-import LeanMelearningZfcVsTg.Formalizations.Signatures
+import ZfcVsTg.Derived.CoreZF
+import ZfcVsTg.Formalizations.Signatures
 
 universe u
 

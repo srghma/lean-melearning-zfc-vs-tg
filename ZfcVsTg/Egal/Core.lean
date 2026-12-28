@@ -1,6 +1,6 @@
-import LeanMelearningZfcVsTg.Formalizations.Signatures
-import LeanMelearningZfcVsTg.Basic.Closure
-import LeanMelearningZfcVsTg.Basic.Predicates
+import ZfcVsTg.Formalizations.Signatures
+import ZfcVsTg.Basic.Closure
+import ZfcVsTg.Basic.Predicates
 
 universe u
 

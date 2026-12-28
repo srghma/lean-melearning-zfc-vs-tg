@@ -1,6 +1,6 @@
-import LeanMelearningZfcVsTg.Derived.Lemmas
-import LeanMelearningZfcVsTg.Formalizations.Signatures
-import LeanMelearningZfcVsTg.Basic.Closure
+import ZfcVsTg.Derived.Lemmas
+import ZfcVsTg.Formalizations.Signatures
+import ZfcVsTg.Basic.Closure
 
 universe u
 

@@ -1,8 +1,8 @@
-import LeanMelearningZfcVsTg.Egal.Basics
-import LeanMelearningZfcVsTg.Egal.WellOrdering
-import LeanMelearningZfcVsTg.Egal.Core
-import LeanMelearningZfcVsTg.Formalizations.Signatures
-import LeanMelearningZfcVsTg.Basic.Closure
+import ZfcVsTg.Egal.Basics
+import ZfcVsTg.Egal.WellOrdering
+import ZfcVsTg.Egal.Core
+import ZfcVsTg.Formalizations.Signatures
+import ZfcVsTg.Basic.Closure
 
 universe u
 

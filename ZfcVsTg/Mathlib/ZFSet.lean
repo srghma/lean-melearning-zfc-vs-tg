@@ -1,6 +1,6 @@
 -- Replace `SetTheory` below with the module name of your own file.
-import LeanMelearningZfcVsTg.Derived.CoreZF
-import LeanMelearningZfcVsTg.TG.Grothendieck
+import ZfcVsTg.Derived.CoreZF
+import ZfcVsTg.TG.Grothendieck
 import Mathlib.SetTheory.ZFC.VonNeumann
 import Mathlib.SetTheory.ZFC.Cardinal
 import Mathlib.SetTheory.Cardinal.Regular

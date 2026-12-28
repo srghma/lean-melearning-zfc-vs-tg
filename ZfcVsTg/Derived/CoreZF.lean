@@ -1,5 +1,5 @@
-import LeanMelearningZfcVsTg.Basic.Axioms
-import LeanMelearningZfcVsTg.Basic.Predicates
+import ZfcVsTg.Basic.Axioms
+import ZfcVsTg.Basic.Predicates
 
 universe u
 

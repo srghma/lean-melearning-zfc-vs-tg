@@ -1,5 +1,5 @@
-import LeanMelearningZfcVsTg.Basic.Predicates
-import LeanMelearningZfcVsTg.Basic.Closure
+import ZfcVsTg.Basic.Predicates
+import ZfcVsTg.Basic.Closure
 
 universe u
 

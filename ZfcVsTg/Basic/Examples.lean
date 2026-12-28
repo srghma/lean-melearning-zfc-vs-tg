@@ -1,4 +1,4 @@
-import LeanMelearningZfcVsTg.Basic.Axioms
+import ZfcVsTg.Basic.Axioms
 
 universe u
 

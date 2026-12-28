@@ -17,7 +17,7 @@ Here is the merged plan combining `TODO2.md` and `TODO.md` into a single, ordere
 3. **File & module hygiene (without deleting substantive comments/theorems):**
    - Remove or update leftover copy-paste comments in `Derived/CoreZF.lean` (`Additions: paste after...`) and `Mathlib/ZFSet.lean` (`-- Replace SetTheory below...`).
    - Adjust section-header placement in `TG/Universes.lean` (header mentioning `toEgal` / `toConLeche`, which now live in `TG/Formalizers.lean`) and `Egal/WellOrdering.lean`.
-   - Explicitly import the top-level modules (`Formalizations.Bridges`, `Egal.Conversions`, `TG.Formalizers`, `Derived.Lemmas`, etc.) in `LeanMelearningZfcVsTg.lean` so compilation does not rely solely on transitive imports through `Mathlib/ZFSet.lean`.
+   - Explicitly import the top-level modules (`Formalizations.Bridges`, `Egal.Conversions`, `TG.Formalizers`, `Derived.Lemmas`, etc.) in `ZfcVsTg.lean` so compilation does not rely solely on transitive imports through `Mathlib/ZFSet.lean`.
    - Optionally remove the unnecessary `[Nonempty S]` assumption captured on `TG.pow` and `TG.mem_pow` via `variable (t : TG S) [Nonempty S]` in `TG/Core.lean` (matching `TG.powerset` in `Basic/Axioms.lean`).
 
 ---
@@ -98,12 +98,12 @@ Start in parallel on:
 
 ## Phase 1: Regression Harness & Cleanups
 
-### 1.1 `scripts/check_axioms.sh` + `LeanMelearningZfcVsTg/Regression/AxiomCheck.lean`
+### 1.1 `scripts/check_axioms.sh` + `ZfcVsTg/Regression/AxiomCheck.lean`
 
-Create `LeanMelearningZfcVsTg/Regression/AxiomCheck.lean`:
+Create `ZfcVsTg/Regression/AxiomCheck.lean`:
 
 ```lean
-import LeanMelearningZfcVsTg
+import ZfcVsTg
 
 open SetTheory
 
@@ -123,8 +123,8 @@ Create `scripts/check_axioms.sh`:
 #!/usr/bin/env bash
 set -euo pipefail
 
-lake build LeanMelearningZfcVsTg
-out=$(lake env lean LeanMelearningZfcVsTg/Regression/AxiomCheck.lean 2>&1)
+lake build ZfcVsTg
+out=$(lake env lean ZfcVsTg/Regression/AxiomCheck.lean 2>&1)
 echo "$out"
 
 if echo "$out" | grep -q "sorryAx"; then
@@ -135,30 +135,30 @@ fi
 
 ---
 
-### 1.2 `LeanMelearningZfcVsTg.lean` (explicit top-level imports)
+### 1.2 `ZfcVsTg.lean` (explicit top-level imports)
 
 ```lean
 -- Umbrella module for the set-theory development.
-import LeanMelearningZfcVsTg.Basic.Examples
-import LeanMelearningZfcVsTg.Derived.Lemmas
-import LeanMelearningZfcVsTg.Formalizations.Bridges
-import LeanMelearningZfcVsTg.Egal.Conversions
-import LeanMelearningZfcVsTg.TG.Formalizers
-import LeanMelearningZfcVsTg.Logic.Replacement
-import LeanMelearningZfcVsTg.TG.FOTG
-import LeanMelearningZfcVsTg.Mathlib.ZFSet
+import ZfcVsTg.Basic.Examples
+import ZfcVsTg.Derived.Lemmas
+import ZfcVsTg.Formalizations.Bridges
+import ZfcVsTg.Egal.Conversions
+import ZfcVsTg.TG.Formalizers
+import ZfcVsTg.Logic.Replacement
+import ZfcVsTg.TG.FOTG
+import ZfcVsTg.Mathlib.ZFSet
 ```
 
 ---
 
-### 1.3 `LeanMelearningZfcVsTg/Derived/Lemmas.lean` (`CoreZF.separation` wrapping `sep_ex`)
+### 1.3 `ZfcVsTg/Derived/Lemmas.lean` (`CoreZF.separation` wrapping `sep_ex`)
 
-Import `LeanMelearningZfcVsTg.Derived.CoreZF` at the top of `Derived/Lemmas.lean`, and replace the body of `CoreZF.separation` with the wrapper:
+Import `ZfcVsTg.Derived.CoreZF` at the top of `Derived/Lemmas.lean`, and replace the body of `CoreZF.separation` with the wrapper:
 
 ```lean
-import LeanMelearningZfcVsTg.Basic.Axioms
-import LeanMelearningZfcVsTg.Basic.Closure
-import LeanMelearningZfcVsTg.Derived.CoreZF
+import ZfcVsTg.Basic.Axioms
+import ZfcVsTg.Basic.Closure
+import ZfcVsTg.Derived.CoreZF
 ```
 
 ```lean
@@ -175,11 +175,11 @@ theorem CoreZF.separation [Nonempty S] (h : CoreZF S) (a : S) (P : S → Prop) :
 
 ### 1.4 Small cleanup nits
 
-- In `LeanMelearningZfcVsTg/Derived/CoreZF.lean`: replace `/-! Additions: paste after your definitions (which must use \`S : Type u\`). -/` with `/-! ### Derived operations and choice from \`CoreZF\` -/`.
-- In `LeanMelearningZfcVsTg/Mathlib/ZFSet.lean`: remove `-- Replace \`SetTheory\` below with the module name of your own file.`.
-- In `LeanMelearningZfcVsTg/Egal/WellOrdering.lean`: change `/-! ### Egal HOTG ⇒ Tarski's Axiom A, and the equivalence of the formalizations -/` to `/-! ### Zermelo's well-ordering theorem -/`.
-- In `LeanMelearningZfcVsTg/TG/Universes.lean`: change `/-! ### TG ⇒ Egal HOTG (least universes) and ⇒ the ω-chain -/` to `/-! ### TG ⇒ least Grothendieck universes -/` (and add `/-! ### TG ⇒ Egal HOTG and ⇒ the ω-chain -/` in `TG/Formalizers.lean`).
-- In `LeanMelearningZfcVsTg/TG/Core.lean`: scope `[Nonempty S]` after `pow` and `mem_pow` so they don't carry an unused `[Nonempty S]` parameter:
+- In `ZfcVsTg/Derived/CoreZF.lean`: replace `/-! Additions: paste after your definitions (which must use \`S : Type u\`). -/` with `/-! ### Derived operations and choice from \`CoreZF\` -/`.
+- In `ZfcVsTg/Mathlib/ZFSet.lean`: remove `-- Replace \`SetTheory\` below with the module name of your own file.`.
+- In `ZfcVsTg/Egal/WellOrdering.lean`: change `/-! ### Egal HOTG ⇒ Tarski's Axiom A, and the equivalence of the formalizations -/` to `/-! ### Zermelo's well-ordering theorem -/`.
+- In `ZfcVsTg/TG/Universes.lean`: change `/-! ### TG ⇒ Egal HOTG (least universes) and ⇒ the ω-chain -/` to `/-! ### TG ⇒ least Grothendieck universes -/` (and add `/-! ### TG ⇒ Egal HOTG and ⇒ the ω-chain -/` in `TG/Formalizers.lean`).
+- In `ZfcVsTg/TG/Core.lean`: scope `[Nonempty S]` after `pow` and `mem_pow` so they don't carry an unused `[Nonempty S]` parameter:
 
 ```lean
 namespace TG
@@ -200,7 +200,7 @@ end Nonempty
 
 ### 2.1 `InInduction` converse from transitive closures (`Derived/Lemmas.lean` & `TG/Core.lean`)
 
-In `LeanMelearningZfcVsTg/Derived/Lemmas.lean`:
+In `ZfcVsTg/Derived/Lemmas.lean`:
 
 ```lean
 /--
@@ -222,7 +222,7 @@ theorem CoreZF.inInduction_of_transClosure (h : CoreZF S)
     ymin z (h.mem_sep.mpr ⟨Ttr y yT z zy, nPz⟩) zy)
 ```
 
-In `LeanMelearningZfcVsTg/TG/Core.lean` (inside `namespace TG` with `[Nonempty S]`):
+In `ZfcVsTg/TG/Core.lean` (inside `namespace TG` with `[Nonempty S]`):
 
 ```lean
 /-- ✅ Every nonempty model of `TG` satisfies `InInduction S`. -/
@@ -240,9 +240,9 @@ theorem inInduction (t : TG S) [Nonempty S] : InInduction S :=
 
 ---
 
-### 2.2 Remaining Bridges (`LeanMelearningZfcVsTg/Formalizations/Bridges.lean`)
+### 2.2 Remaining Bridges (`ZfcVsTg/Formalizations/Bridges.lean`)
 
-Add `import LeanMelearningZfcVsTg.Derived.CoreZF` and `import LeanMelearningZfcVsTg.TG.Core` to `Formalizations/Bridges.lean` (no cycles, since `TG.Core` only depends on `Derived.CoreZF` and `Formalizations.Signatures`), then append:
+Add `import ZfcVsTg.Derived.CoreZF` and `import ZfcVsTg.TG.Core` to `Formalizations/Bridges.lean` (no cycles, since `TG.Core` only depends on `Derived.CoreZF` and `Formalizations.Signatures`), then append:
 
 ```lean
 /-- 📐 Every `ConLecheOmegaChain` model is a model of `ZFC` (`univChain 0` witnesses `Nonempty S`). -/
@@ -490,7 +490,7 @@ theorem CoreZF.isTarskiUniverseTypeEquiv_iff_mizarLocal (h : CoreZF S) (U : S) :
 
 ### 2.3 Top-level Equivalences (`Egal/Conversions.lean` & `TG/Grothendieck.lean`)
 
-In `LeanMelearningZfcVsTg/Egal/Conversions.lean`, append:
+In `ZfcVsTg/Egal/Conversions.lean`, append:
 
 ```lean
 theorem TG_iff_coq : (Nonempty S ∧ TG S) ↔ Nonempty (CoqVerimathTG S) :=
@@ -511,7 +511,7 @@ theorem TG_iff_typeEquiv :
     exact ⟨U, hsU, h1, h2, h3⟩
 ```
 
-In `LeanMelearningZfcVsTg/TG/Grothendieck.lean`, append:
+In `ZfcVsTg/TG/Grothendieck.lean`, append:
 
 ```lean
 theorem TG.exists_universe_FO (t : TG S) [Nonempty S] (N : S) :
@@ -537,7 +537,7 @@ theorem TG_iff_mizarGrothendieck [Nonempty S] :
 
 ## Phase 3: Formalize First-Order Logic in `Logic/`
 
-### 3.1 `LeanMelearningZfcVsTg/Logic/Syntax.lean`
+### 3.1 `ZfcVsTg/Logic/Syntax.lean`
 
 ```lean
 namespace SetTheory
@@ -580,10 +580,10 @@ end SetTheory
 
 ---
 
-### 3.2 `LeanMelearningZfcVsTg/Logic/Satisfaction.lean`
+### 3.2 `ZfcVsTg/Logic/Satisfaction.lean`
 
 ```lean
-import LeanMelearningZfcVsTg.Logic.Syntax
+import ZfcVsTg.Logic.Syntax
 
 universe u
 
@@ -696,11 +696,11 @@ end SetTheory
 
 ---
 
-### 3.3 `LeanMelearningZfcVsTg/Logic/Replacement.lean`
+### 3.3 `ZfcVsTg/Logic/Replacement.lean`
 
 ```lean
-import LeanMelearningZfcVsTg.Logic.Satisfaction
-import LeanMelearningZfcVsTg.Basic.Axioms
+import ZfcVsTg.Logic.Satisfaction
+import ZfcVsTg.Basic.Axioms
 
 universe u
 
@@ -795,12 +795,12 @@ end SetTheory
 
 ---
 
-## Phase 4: First-Order Theories (`LeanMelearningZfcVsTg/TG/FOTG.lean`)
+## Phase 4: First-Order Theories (`ZfcVsTg/TG/FOTG.lean`)
 
 ```lean
-import LeanMelearningZfcVsTg.Logic.Replacement
-import LeanMelearningZfcVsTg.Formalizations.Signatures
-import LeanMelearningZfcVsTg.TG.Core
+import ZfcVsTg.Logic.Replacement
+import ZfcVsTg.Formalizations.Signatures
+import ZfcVsTg.TG.Core
 
 universe u
 

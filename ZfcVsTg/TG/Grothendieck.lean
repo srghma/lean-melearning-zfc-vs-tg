@@ -1,7 +1,7 @@
-import LeanMelearningZfcVsTg.Egal.Conversions
-import LeanMelearningZfcVsTg.TG.Universes
-import LeanMelearningZfcVsTg.TG.Core
-import LeanMelearningZfcVsTg.Basic.Closure
+import ZfcVsTg.Egal.Conversions
+import ZfcVsTg.TG.Universes
+import ZfcVsTg.TG.Core
+import ZfcVsTg.Basic.Closure
 
 universe u
 
