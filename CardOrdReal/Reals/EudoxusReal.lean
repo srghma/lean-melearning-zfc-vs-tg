@@ -126,6 +126,98 @@ def half : PreReal where
       grind only [#6104]
   ⟩
 
+/-- Nonnegative Eudoxus pre-real: `∃ C ≥ 0, ∀ n ≥ 0, -C ≤ f n`. -/
+def Nonneg (a : PreReal) : Prop := ∃ C : Int, 0 ≤ C ∧ ∀ n : Int, 0 ≤ n → -C ≤ a.f n
+
+/-- Order on Eudoxus pre-reals: `a ≤ b`. -/
+def le (a b : PreReal) : Prop := ∃ C : Int, 0 ≤ C ∧ ∀ n : Int, 0 ≤ n → a.f n - b.f n ≤ C
+
+theorem le_refl (a : PreReal) : le a a := ⟨0, by decide, fun _ _ => by omega⟩
+
+theorem le_trans {a b c : PreReal} (h1 : le a b) (h2 : le b c) : le a c := by
+  obtain ⟨C₁, hC₁, ha⟩ := h1
+  obtain ⟨C₂, hC₂, hb⟩ := h2
+  exact ⟨
+    C₁ + C₂,
+    by omega,
+    fun n hn => by
+      have u := ha n hn
+      have v := hb n hn
+      omega
+  ⟩
+
+/--
+Every almost-homomorphism satisfies `|f r| ≤ M * |r| + C` for `M = |f 1| + C`.
+(This is what makes composition `a.f (b.f n)` an almost-homomorphism!)
+-/
+private theorem linear_bound_nat
+    (f : Int → Int) (C : Int) (hC : 0 ≤ C) (h : ∀ m n : Int, iabs (f (m + n) - f m - f n) ≤ C)
+    : ∀ k : Nat, iabs (f k) ≤ (iabs (f 1) + C) * k + C
+  | 0 => by
+    have h0 := h 0 0
+    have h0z : (0 : Int) + 0 = 0 := rfl
+    rw [h0z] at h0
+    unfold iabs at h0 ⊢
+    grind only [#226e]
+  | k + 1 => by
+    have ih := linear_bound_nat f C hC h k
+    have hs := h k 1
+    have hstep : f ((k + 1 : Nat) : Int) = f (k + 1) := rfl
+    have heq : ((k + 1 : Nat) : Int) = (k : Int) + 1 := by omega
+    rw [heq]
+    unfold iabs at ih hs ⊢
+    grind only [#a111, #fc64, #1249, #51d4]
+
+private theorem linear_bound
+    (f : Int → Int) (C : Int) (hC : 0 ≤ C) (h : ∀ m n : Int, iabs (f (m + n) - f m - f n) ≤ C)
+    (r : Int)
+    : iabs (f r) ≤ (iabs (f 1) + C) * iabs r + 3 * C := by
+  have hpos : ∀ k : Nat, iabs (f k) ≤ (iabs (f 1) + C) * k + C := linear_bound_nat f C hC h
+  by_cases hr : r < 0
+  · let k : Nat := (-r).toNat
+    have hrk : r = -(k : Int) := by omega
+    have h0 := h 0 0
+    have h0z : (0 : Int) + 0 = 0 := rfl
+    rw [h0z] at h0
+    have hinv := h r (-r)
+    have hsum : r + -r = 0 := by omega
+    rw [hsum] at hinv
+    have hneg := hpos k
+    have hnr : -r = (k : Int) := by omega
+    rw [hnr] at hinv
+    have habs : iabs r = (k : Int) := by unfold iabs; omega
+    rw [habs]
+    unfold iabs at h0 hinv hneg ⊢
+    split at h0 <;> split at hinv <;> split at hneg <;> split <;> omega
+  · let k : Nat := r.toNat
+    have hrk : r = (k : Int) := by omega
+    have habs : iabs r = (k : Int) := by unfold iabs; omega
+    grind only [#4969]
+
+/--
+**Multiplication by function composition**: `(a * b) n = a.f (b.f n)`.
+Zero `sorry`s!
+-/
+def mul (a b : PreReal) : PreReal where
+  f n := a.f (b.f n)
+  almostHom := by
+    obtain ⟨C₁, hC₁, h₁⟩ := a.almostHom
+    obtain ⟨C₂, hC₂, h₂⟩ := b.almostHom
+    let M : Int := iabs (a.f 1) + C₁
+    have hM : 0 ≤ M := by grind only [= iabs.eq_def, #93e0]
+    refine ⟨2 * C₁ + M * C₂ + 3 * C₁, by have := Int.mul_nonneg hM hC₂; omega, fun m n => ?_⟩
+    let r := b.f (m + n) - b.f m - b.f n
+    have hr : iabs r ≤ C₂ := h₂ m n
+    have hsplit : b.f (m + n) = (b.f m + b.f n) + r := by omega
+    have s1 := h₁ (b.f m + b.f n) r
+    have s2 := h₁ (b.f m) (b.f n)
+    have s3 := linear_bound a.f C₁ hC₁ h₁ r
+    have hmr : M * iabs r ≤ M * C₂ := Int.mul_le_mul_of_nonneg_left hr hM
+    dsimp only
+    rw [hsplit]
+    unfold iabs at s1 s2 s3 ⊢
+    grind only [= iabs.eq_def, #65b3, #051d, #73a6, #9e0d]
+
 end PreReal
 
 /-- The Eudoxus real numbers `ℝ = PreReal / (bounded difference)`. -/
@@ -161,6 +253,42 @@ theorem half_add_half : add half half = one := by
   change iabs ((n / 2 + n / 2) - 1 * n) ≤ 2
   unfold iabs
   omega
+
+/-- Order lifted to Eudoxus reals `EReal`. -/
+def le (x y : EReal) : Prop :=
+  Quotient.lift₂ PreReal.le
+    (fun a₁ b₁ a₂ b₂ ha hb =>
+      propext ⟨
+        fun ⟨C, hC, h⟩ => by
+          obtain ⟨C₁, hC₁, h₁⟩ := ha
+          obtain ⟨C₂, hC₂, h₂⟩ := hb
+          exact ⟨
+            C + C₁ + C₂,
+            by omega,
+            fun n hn => by
+              have u := h n hn
+              have v := h₁ n
+              have w := h₂ n
+              unfold iabs at v w
+              dsimp only at *
+              omega
+          ⟩,
+        fun ⟨C, hC, h⟩ => by
+          obtain ⟨C₁, hC₁, h₁⟩ := ha
+          obtain ⟨C₂, hC₂, h₂⟩ := hb
+          exact ⟨
+            C + C₁ + C₂,
+            by omega,
+            fun n hn => by
+              have u := h n hn
+              have v := h₁ n
+              have w := h₂ n
+              unfold iabs at v w
+              dsimp only at *
+              omega
+          ⟩
+      ⟩)
+    x y
 
 end EReal
 

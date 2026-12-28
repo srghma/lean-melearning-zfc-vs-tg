@@ -2,7 +2,7 @@
 # ComputableReal
 
 A computable real number representation with explicit modulus of convergence,
-inspired by `Timeroot/ComputableReal`.
+Bishop-style regular Cauchy sequence (different from `Timeroot/ComputableReal`'s nested-interval `ComputableℝSeq` quotiented by Mathlib `ℝ`).
 
 Unlike Mathlib's noncomputable `Real`, these numbers can be evaluated (`#eval`)
 to arbitrary rational precision!

@@ -1,15 +1,15 @@
 /-!
 # BinNatReal
 
-HOL-Light-style construction of real numbers from **binary natural numbers**,
-inspired by `Deducteam/coq-hol-light-real-with-N`.
+Construction of real numbers from **binary natural numbers** via Dedekind cuts (historic HOL88 style;
+modern HOL-Light / `Deducteam/coq-hol-light-real-with-N` uses `nadd`, the `EudoxusReal` paradigm on `ℕ → ℕ`).
 
-Pipeline (literally how HOL-Light builds `ℝ`!):
+Pipeline:
 1. `PosBin` — binary positive natural numbers (`one | bit0 p | bit1 p`)
 2. `PosFrac` — positive fractions `n / d`
 3. `HReal` — nonnegative reals as lower cuts of `PosFrac`
 4. `SignedReal` — signed reals as formal differences `(pos, neg) : HReal × HReal`
-   representing `pos - neg`!
+   with Grothendieck equivalence `equivWith`!
 -/
 
 namespace BinNatReal
@@ -76,7 +76,7 @@ def add (p q : PosFrac) : PosFrac :=
 
 end PosFrac
 
-/-- HOL-Light `hreal`: a nonnegative real number as a lower cut of positive fractions. -/
+/-- Nonnegative real number as a lower cut of positive fractions. -/
 structure HReal where
   cut : PosFrac → Prop
   downward : ∀ {p q}, PosFrac.le p q → cut q → cut p
@@ -96,11 +96,19 @@ def le (x y : HReal) : Prop := ∀ p, x.cut p → y.cut p
 
 theorem zero_le (x : HReal) : le zero x := fun _ h => h.elim
 
+/-- Extensional equality of nonnegative reals. -/
+theorem ext {x y : HReal} (h : ∀ p, x.cut p ↔ y.cut p) : x = y := by
+  cases x
+  cases y
+  simp only [HReal.mk.injEq]
+  funext p
+  exact propext (h p)
+
 end HReal
 
 /--
 Signed real number as a formal pair `(pos, neg)` representing `pos - neg`
-(Grothendieck group construction, exactly as in HOL-Light's `realax.ml`!).
+(Grothendieck group construction).
 -/
 structure SignedReal where
   pos : HReal
@@ -112,6 +120,25 @@ def zero : SignedReal := ⟨HReal.zero, HReal.zero⟩
 def negate (x : SignedReal) : SignedReal := ⟨x.neg, x.pos⟩
 
 theorem negate_negate (x : SignedReal) : negate (negate x) = x := rfl
+
+/--
+Grothendieck equivalence on formal differences `(p₁, n₁) ≈ (p₂, n₂)`
+parameterized by an additive operation on `HReal`.
+-/
+def equivWith (addH : HReal → HReal → HReal) (x y : SignedReal) : Prop :=
+  addH x.pos y.neg = addH y.pos x.neg
+
+/--
+`0 - 0` is equivalent to `x - x` for any nonnegative real `x`
+(under any additive operation with `zero` as identity).
+-/
+theorem equiv_self_zero
+    (addH : HReal → HReal → HReal)
+    (hzero : ∀ a, addH a HReal.zero = a) (hzeroL : ∀ a, addH HReal.zero a = a)
+    (x : HReal)
+    : equivWith addH ⟨x, x⟩ zero := by
+  unfold equivWith zero
+  rw [hzero, hzeroL]
 
 end SignedReal
 

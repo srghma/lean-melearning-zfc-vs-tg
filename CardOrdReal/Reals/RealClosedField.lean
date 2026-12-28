@@ -15,8 +15,10 @@ and is **decidable** (quantifier elimination)!
 
 namespace RealClosedField
 
-/-- Simple polynomial representation as a list of coefficients `[a₀, a₁, ..., aₙ]`
-meaning `a₀ + a₁ x + ... + aₙ xⁿ`. -/
+/--
+Simple polynomial representation as a list of coefficients `[a₀, a₁, ..., aₙ]`
+meaning `a₀ + a₁ x + ... + aₙ xⁿ`.
+-/
 def evalPoly {K : Type} [Zero K] [One K] [Add K] [Mul K] : List K → K → K
   | [], _ => 0
   | a :: as, x => a + x * evalPoly as x
@@ -42,12 +44,12 @@ class RCF (K : Type) extends Zero K, One K, Add K, Neg K, Mul K, Inv K, LE K, LT
   le_total : ∀ a b : K, a ≤ b ∨ b ≤ a
   add_le_add_left : ∀ {a b : K} (c : K), a ≤ b → c + a ≤ c + b
   mul_nonneg : ∀ {a b : K}, 0 ≤ a → 0 ≤ b → 0 ≤ a * b
+  lt_iff_le_not_le : ∀ a b : K, a < b ↔ a ≤ b ∧ ¬ b ≤ a
   -- Real closed axioms:
   /-- Every nonnegative element has a square root. -/
   exists_sqrt : ∀ {a : K}, 0 ≤ a → ∃ y : K, y * y = a
   /-- Every monic odd-degree polynomial (degree `2k + 1`) has a root. -/
-  odd_poly_has_root : ∀ (cs : List K), cs.length % 2 = 1 →
-    ∃ r : K, evalPoly (cs ++ [1]) r = 0
+  odd_poly_has_root : ∀ (cs : List K), cs.length % 2 = 1 → ∃ r : K, evalPoly (cs ++ [1]) r = 0
 
 /-- Every square in a real closed field is nonnegative! -/
 theorem sq_nonneg {K : Type} [RCF K] (a : K) : (0 : K) ≤ a * a := by
@@ -55,24 +57,22 @@ theorem sq_nonneg {K : Type} [RCF K] (a : K) : (0 : K) ≤ a * a := by
   · exact RCF.mul_nonneg h h
   · have hneg : (0 : K) ≤ -a := by
       have h1 := RCF.add_le_add_left (-a) h
-      have hz : -a + 0 = -a := by
-        rw [RCF.add_comm, RCF.zero_add]
-      have h0 : -a + a = 0 := by
-        rw [RCF.add_comm, RCF.add_neg_cancel]
+      have hz : -a + 0 = -a := by rw [RCF.add_comm, RCF.zero_add]
+      have h0 : -a + a = 0 := by rw [RCF.add_comm, RCF.add_neg_cancel]
       rw [hz, h0] at h1
       exact h1
     have hsq : (-a) * (-a) = a * a := by
-      -- standard ring identity from RCF axioms (left as exercise)
       have h_neg_mul : ∀ x y : K, (-x) * y = -(x * y) := by
         intro x y
         have hadd : x * y + (-x) * y = 0 := by
           rw [RCF.mul_comm x y, RCF.mul_comm (-x) y, ← RCF.left_distrib, RCF.add_neg_cancel]
           -- y * 0 = 0
           have hm0 : y * 0 = 0 := by
-            have hd : y * 0 + y * 0 = y * 0 := by
-              rw [← RCF.left_distrib, RCF.zero_add]
+            have hd : y * 0 + y * 0 = y * 0 := by rw [← RCF.left_distrib, RCF.zero_add]
             have := congrArg (fun t => -(y * 0) + t) hd
-            simpa [← RCF.add_assoc, RCF.add_comm (-(y * 0)) (y * 0), RCF.add_neg_cancel, RCF.zero_add] using this
+            simpa [← RCF.add_assoc, RCF.add_comm (-(y * 0)) (y * 0), RCF.add_neg_cancel,
+                RCF.zero_add]
+              using this
           exact hm0
         have := congrArg (fun t => -(x * y) + t) hadd
         have hrhs : -(x * y) + (0 : K) = -(x * y) := by rw [RCF.add_comm, RCF.zero_add]

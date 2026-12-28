@@ -2,7 +2,7 @@
 # BrouwerOrdinal
 
 Constructive countable ordinals (`< ω₁ᶜᴷ`, the Church-Kleene ordinal),
-inspired by `robdockins/ordinals`.
+related to `robdockins/ordinals` (which uses arbitrary-branching Plump/Aczel trees).
 
 Notice: no `Quotient`, no universe bump (`BOrd : Type`), and `lim` takes a
 countable fundamental sequence `Nat → BOrd`!
@@ -38,7 +38,7 @@ def mul (a : BOrd) : BOrd → BOrd
   | succ b => add (mul a b) a
   | lim f => lim (fun n => mul a (f n))
 
-/-- Ordinal exponentiation `a ^ b`. -/
+/-- Ordinal exponentiation `a ^ b` (valid for `a ≥ 1`; note `pow zero omega0 = 1 ≠ 0`). -/
 def pow (a : BOrd) : BOrd → BOrd
   | zero => succ zero
   | succ b => mul (pow a b) a

@@ -86,6 +86,33 @@ def partialSum (x : SDReal) : Nat → Rat
 #eval partialSum third 8 -- 85/256 = 0.33203125
 #eval partialSum (negate half) 4 -- -1/2
 
+/-- `1 / 2^n` as a rational. -/
+def invPow2 : Nat → Rat
+  | 0 => 1
+  | n + 1 => invPow2 n / 2
+
+/-- Absolute value on `Rat`. -/
+def qabs (q : Rat) : Rat := if q < 0 then -q else q
+
+/--
+Two signed-digit streams denote the **same real number** iff their partial sums
+stay within `2 / 2^n` (tail bound for `∑_{k ≥ n} |d_k - e_k| / 2^(k+1) ≤ 2 / 2^n`).
+-/
+def equiv (x y : SDReal) : Prop :=
+  ∀ n : Nat, qabs (partialSum x n - partialSum y n) ≤ invPow2 n + invPow2 n
+
+/--
+Alternative representation of `1/2`: `0.011111... = 1/4 + 1/8 + 1/16 + ... = 1/2`.
+Demonstrates **redundancy** (distinct streams, same real!).
+-/
+def halfAlt : SDReal
+  | 0 => .zero
+  | _ + 1 => .pos
+
+#eval partialSum half 6 -- 1/2
+#eval partialSum halfAlt 6 -- 31/64  (diff = 1/64 ≤ 2/64!)
+#eval qabs (partialSum half 6 - partialSum halfAlt 6) -- 1/64
+
 end SDReal
 
 end SignedDigitReal

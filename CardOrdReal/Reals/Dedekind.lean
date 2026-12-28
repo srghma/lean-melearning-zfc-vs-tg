@@ -2,7 +2,7 @@
 # DedekindReal
 
 Constructs real numbers as Dedekind cuts of `Rat` (Lean 4 core),
-inspired by `rocq-community/dedekind-reals` (`theories/Cut.v`).
+classical one-sided lower cut (matches `caphosra/real_in_real`; simplifies `rocq-community/dedekind-reals`'s constructive two-sided cut + `located`).
 
 Trade-off vs Mathlib's Cauchy `Real`:
 - **Equality & Order** are trivial (`Set.Subset` / `funext`), no `Quotient` needed!

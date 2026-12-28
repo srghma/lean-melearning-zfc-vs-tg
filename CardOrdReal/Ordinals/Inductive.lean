@@ -65,7 +65,8 @@ def add (a : POrd.{u}) : POrd.{u} → POrd.{u}
     match a with
     | .sup κ g =>
       -- Every element of `a` is below `a + b`, plus every `a + f i`
-      .sup (κ ⊕ ι) (fun x => match x with
+      .sup (κ ⊕ ι) (fun x =>
+        match x with
         | .inl k => g k
         | .inr i => add a (f i))
 
@@ -81,5 +82,70 @@ end POrd
 
 /-- The quotient type of inductive ordinals (analogous to `Ordinal.{u}` in Mathlib). -/
 def Ordinal : Type (u + 1) := Quotient POrd.setoid.{u}
+
+namespace Ordinal
+
+def mk (a : POrd.{u}) : Ordinal.{u} := Quotient.mk POrd.setoid a
+def zero : Ordinal.{u} := mk POrd.zero
+def omega0 : Ordinal.{u} := mk POrd.omega0
+
+theorem eq_iff {a b : POrd.{u}} : mk a = mk b ↔ POrd.equiv a b :=
+  ⟨fun h => Quotient.exact h, fun h => Quotient.sound h⟩
+
+/-- Lift `≤` from `POrd` to `Ordinal`. -/
+def le (x y : Ordinal.{u}) : Prop :=
+  Quotient.lift₂ POrd.le
+    (fun _ _ _ _ (h₁ : POrd.equiv _ _) (h₂ : POrd.equiv _ _) =>
+      propext ⟨
+        fun h => POrd.le_trans h₁.2 (POrd.le_trans h h₂.1),
+        fun h => POrd.le_trans h₁.1 (POrd.le_trans h h₂.2)
+      ⟩)
+    x y
+
+/-- Lift `<` from `POrd` to `Ordinal`. -/
+def lt (x y : Ordinal.{u}) : Prop :=
+  Quotient.lift₂ POrd.lt
+    (fun _ b₁ _ b₂ (h₁ : POrd.equiv _ _) (h₂ : POrd.equiv _ _) =>
+      propext ⟨
+        fun h => by
+          cases b₁ with
+          | sup κ₁ g₁ =>
+            cases b₂ with
+            | sup κ₂ g₂ =>
+              obtain ⟨j, hj⟩ := h
+              obtain ⟨k, hk⟩ := h₂.1 j
+              exact ⟨k, POrd.le_trans h₁.2 (POrd.le_trans hj hk)⟩,
+        fun h => by
+          cases b₁ with
+          | sup κ₁ g₁ =>
+            cases b₂ with
+            | sup κ₂ g₂ =>
+              obtain ⟨j, hj⟩ := h
+              obtain ⟨k, hk⟩ := h₂.2 j
+              exact ⟨k, POrd.le_trans h₁.1 (POrd.le_trans hj hk)⟩
+      ⟩)
+    x y
+
+theorem le_refl (x : Ordinal.{u}) : le x x := Quotient.inductionOn x fun a => POrd.le_refl a
+
+theorem le_trans {x y z : Ordinal.{u}} : le x y → le y z → le x z :=
+  Quotient.inductionOn₃ x y z fun _ _ _ h1 h2 => POrd.le_trans h1 h2
+
+theorem le_antisymm {x y : Ordinal.{u}} : le x y → le y x → x = y :=
+  Quotient.inductionOn₂ x y fun _ _ h1 h2 => Quotient.sound ⟨h1, h2⟩
+
+theorem zero_le (x : Ordinal.{u}) : le zero x := Quotient.inductionOn x fun a => POrd.zero_le a
+
+/-- Lift successor `succ` to `Ordinal`. -/
+def succ (x : Ordinal.{u}) : Ordinal.{u} :=
+  Quotient.lift
+    (fun a => mk (POrd.succ a))
+    (fun _ _ (h : POrd.equiv _ _) =>
+      Quotient.sound ⟨fun _ => ⟨PUnit.unit, h.1⟩, fun _ => ⟨PUnit.unit, h.2⟩⟩)
+    x
+
+theorem lt_succ (x : Ordinal.{u}) : lt x (succ x) := Quotient.inductionOn x fun a => POrd.lt_succ a
+
+end Ordinal
 
 end InductiveOrdinal
