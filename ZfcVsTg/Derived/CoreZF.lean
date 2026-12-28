@@ -64,7 +64,7 @@ theorem choice : AxiomOfChoice S := by
   intro X hX
   let c : S → S := fun x => if hx : ∃ y, y ∈ x then choose hx else x
   have hc : ∀ x ∈ X, c x ∈ x := fun x hx => by
-    simp only [c, dif_pos (hX x hx)]; exact choose_spec (hX x hx)
+    simp only [c, dite_eq_left (hX x hx)]; exact choose_spec (hX x hx)
   refine ⟨h.img (fun x => h.op x (c x)) X, ?_, ?_, ?_⟩
   · intro p hp
     obtain ⟨x, hx, rfl⟩ := h.mem_img.mp hp

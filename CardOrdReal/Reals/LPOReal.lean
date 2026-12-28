@@ -1,0 +1,61 @@
+/-!
+# LPOReal
+
+Constructive reals augmented with **LPO** (Limited Principle of Omniscience),
+inspired by `roglo/coq_real`.
+
+LPO states: every binary sequence either contains a `true` or is constantly `false`.
+It is strictly weaker than full Excluded Middle (`LEM`), yet **just enough**
+to prove decidability of equality and trichotomy on constructive reals!
+-/
+
+namespace LPOReal
+
+/-- The Limited Principle of Omniscience (LPO). -/
+def LPO : Prop :=
+  ∀ f : Nat → Bool, (∃ n : Nat, f n = true) ∨ (∀ n : Nat, f n = false)
+
+/-- A Bishop-style sequence of rational approximations with error `≤ 1/2^n`
+(simplified modulus interface for showing LPO's exact role). -/
+structure SeqReal where
+  approx : Nat → Rat
+
+namespace SeqReal
+
+/-- Predicate testing whether `|x_n| > 1/n` (rational decidable test!). -/
+def isApartAt (x : SeqReal) (n : Nat) : Bool :=
+  let q := x.approx (n + 1)
+  let absQ := if q < 0 then -q else q
+  decide (absQ > (1 : Rat) / ((n + 1 : Nat) : Rat))
+
+/-- `x` is strictly apart from `0` (positive witness exists). -/
+def ApartFromZero (x : SeqReal) : Prop :=
+  ∃ n : Nat, isApartAt x n = true
+
+/-- `x` is indistinguishable from `0` at every precision level. -/
+def IsZero (x : SeqReal) : Prop :=
+  ∀ n : Nat, isApartAt x n = false
+
+/-- **Core theorem of `roglo/coq_real`**:
+Assuming ONLY `LPO` (not full `Classical.em`!), every real number is either
+zero or apart from zero! -/
+theorem zero_or_apart (lpo : LPO) (x : SeqReal) :
+    IsZero x ∨ ApartFromZero x := by
+  rcases lpo (fun n => isApartAt x n) with h | h
+  · exact Or.inr h
+  · exact Or.inl h
+
+/-- Corollary: assuming LPO, `x = 0 ∨ x < 0 ∨ x > 0` (trichotomy on sign). -/
+theorem sign_trichotomy (lpo : LPO) (x : SeqReal) :
+    IsZero x ∨
+    (∃ n : Nat, isApartAt x n = true ∧ x.approx (n + 1) < 0) ∨
+    (∃ n : Nat, isApartAt x n = true ∧ ¬ x.approx (n + 1) < 0) := by
+  rcases zero_or_apart lpo x with h0 | ⟨n, hn⟩
+  · exact Or.inl h0
+  · by_cases hneg : x.approx (n + 1) < 0
+    · exact Or.inr (Or.inl ⟨n, hn, hneg⟩)
+    · exact Or.inr (Or.inr ⟨n, hn, hneg⟩)
+
+end SeqReal
+
+end LPOReal

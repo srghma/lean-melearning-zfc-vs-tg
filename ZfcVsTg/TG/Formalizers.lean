@@ -21,7 +21,7 @@ noncomputable def toEgal (t : TG S) [Nonempty S] : EgalHOTG S where
   Eps := fun P => if k : ∃ x, P x then choose k else t.e
   eps_spec := fun P x px => by
     have k : ∃ x, P x := ⟨x, px⟩
-    simp only [dif_pos k]; exact choose_spec k
+    simp only [dite_eq_left k]; exact choose_spec k
   set_ext := fun X Y a b => t.extensionality X Y fun z => ⟨a z, b z⟩
   in_ind := by
     intro P step X

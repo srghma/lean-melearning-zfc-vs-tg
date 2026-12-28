@@ -40,7 +40,7 @@ theorem exists_universe (t : TG S) [Nonempty S] (N : S) :
       (∀ b' p', p' ∈ q → IsOrderedPair a b' p' → b' = b) → val q a = b := by
     intro q a b p pq o fn
     have k : ∃ b, ∃ p ∈ q, IsOrderedPair a b p := ⟨b, p, pq, o⟩
-    simp only [val, dif_pos k]
+    simp only [val, dite_eq_left k]
     obtain ⟨p', pq', o'⟩ := choose_spec k
     exact fn _ _ pq' o'
   -- Cantor: an image of a member of `u`, lying inside `u`, is a member of `u`
@@ -117,7 +117,7 @@ theorem exists_universe (t : TG S) [Nonempty S] (N : S) :
           exact h.not_self_mem u uu
         let f : S → S := fun y => if k : y ∈ X then choose (miss y k) else t.e
         have fs : ∀ y ∈ X, f y ∈ u ∧ ∀ z ∈ y, f y ≠ val (g z) y := fun y yX => by
-          simp only [f, dif_pos yX]; exact choose_spec (miss y yX)
+          simp only [f, dite_eq_left yX]; exact choose_spec (miss y yX)
         let G := h.img (fun y => h.op y (f y)) X
         have Gu : G ∈ u := by
           refine small X Xu (fun y => h.op y (f y)) G ?_ (fun p hp => h.mem_img.mp hp)
@@ -180,7 +180,7 @@ theorem exists_universe (t : TG S) [Nonempty S] (N : S) :
     let G : S → S := fun x =>
       if k : x ∈ X then choose (h.mem_sep.mp (FV x k)).2 else t.e
     have Gs : ∀ x ∈ X, IsTransSet (G x) ∧ F x ∈ G x ∧ Subset (G x) u := fun x xX => by
-      simp only [G, dif_pos xX]; exact choose_spec (h.mem_sep.mp (FV x xX)).2
+      simp only [G, dite_eq_left xX]; exact choose_spec (h.mem_sep.mp (FV x xX)).2
     let M := h.uni (h.img G X)
     have memM : ∀ a, a ∈ M ↔ ∃ x ∈ X, a ∈ G x := fun a => by
       constructor
