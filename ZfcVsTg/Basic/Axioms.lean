@@ -145,7 +145,7 @@ structure MinimalZFCU (S : Type u) [Membership S S] : Prop where
   extensionality : ∀ x y : S, (∀ z : S, z ∈ x ↔ z ∈ y) → x = y
   regularity : ∀ x : S, (∃ y : S, y ∈ x) → ∃ y ∈ x, ∀ z ∈ x, z ∉ y
   replacement
-    : ∀ (φ : S → S → Prop),
+    : ∀ (φ : S → S → Prop), -- This makes our definition of set theory SOL. to make FOL - need to define using Formula
       (∀ x y₁ y₂ : S, φ x y₁ → φ x y₂ → y₁ = y₂) → ∀ a : S, ∃ b : S, ∀ y : S, y ∈ b ↔ ∃ x ∈ a, φ x y
   choice : AxiomOfChoice S
   grothendieck : GrothendiecksAxiom S

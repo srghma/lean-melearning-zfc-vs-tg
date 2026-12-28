@@ -1,0 +1,76 @@
+universe u
+
+namespace SetTheory
+
+/-! ### 🧩 First-Order Logic syntax for `{∈, =}` -/
+
+/--
+Syntax of First-Order Logic formulas in the language of set theory `{∈, =}`.
+Variables are de Bruijn indices (`ℕ`): inside `ex φ`, index `0` is the newly bound
+variable and `n + 1` shifts to outer variable `n`.
+-/
+inductive FOFormula : Type where
+  | mem : ℕ → ℕ → FOFormula               -- vᵢ ∈ vⱼ
+  | eq  : ℕ → ℕ → FOFormula               -- vᵢ = vⱼ
+  | not : FOFormula → FOFormula           -- ¬φ
+  | and : FOFormula → FOFormula → FOFormula -- φ ∧ ψ
+  | ex  : FOFormula → FOFormula           -- ∃ v₀, φ
+
+/-- Evaluate a first-order formula in `S` under a variable assignment `env`. -/
+def FOFormula.eval {S : Type u} [Membership S S] (env : ℕ → S) : FOFormula → Prop
+  | .mem i j => env i ∈ env j
+  | .eq  i j => env i = env j
+  | .not φ   => ¬ φ.eval env
+  | .and φ ψ => φ.eval env ∧ ψ.eval env
+  | .ex  φ   => ∃ x : S, φ.eval (fun | 0 => x | n + 1 => env n)
+
+/--
+Build a variable assignment with:
+* index `0` ↦ output `y`
+* index `1` ↦ input `x`
+* index `n + 2` ↦ parameter `pₙ`
+-/
+def envWithParams {S : Type u} (params : ℕ → S) (x y : S) : ℕ → S
+  | 0     => y
+  | 1     => x
+  | n + 2 => params n
+
+/--
+🔄 True **First-Order** Replacement Schema:
+Quantifies only over syntactic `FOFormula`s (never arbitrary `φ : S → S → Prop`).
+-/
+def FOReplacement (S : Type u) [Membership S S] : Prop :=
+  ∀ (φ : FOFormula) (params : ℕ → S),
+    (∀ x y₁ y₂ : S,
+      φ.eval (envWithParams params x y₁) →
+      φ.eval (envWithParams params x y₂) →
+      y₁ = y₂) →
+    ∀ a : S, ∃ b : S, ∀ y : S,
+      y ∈ b ↔ ∃ x ∈ a, φ.eval (envWithParams params x y)
+
+/-! ### 🏛️ First-Order `CoreZF`, `ZFC`, `TG`, and `MinimalZFCU` -/
+
+structure CoreZF_FO (S : Type u) [Membership S S] : Prop where
+  extensionality : ∀ x y : S, (∀ z : S, z ∈ x ↔ z ∈ y) → x = y
+  regularity     : ∀ x : S, (∃ y : S, y ∈ x) → ∃ y ∈ x, ∀ z ∈ x, z ∉ y
+  pairing        : ∀ a b : S, ∃ p : S, IsUnorderedPair a b p
+  union          : ∀ x : S, ∃ u : S, IsUnion x u
+  replacement    : FOReplacement S
+
+structure ZFC_FO (S : Type u) [Membership S S] : Prop extends CoreZF_FO S where
+  empty    : ∃ e : S, IsEmpty e
+  powerset : ∀ x : S, ∃ p : S, IsPowerset x p
+  infinity : ∃ x : S, IsInductive x
+  choice   : AxiomOfChoice S
+
+structure TG_FO (S : Type u) [Membership S S] : Prop extends CoreZF_FO S where
+  tarski : TarskisAxiom S
+
+structure MinimalZFCU_FO (S : Type u) [Membership S S] : Prop where
+  extensionality : ∀ x y : S, (∀ z : S, z ∈ x ↔ z ∈ y) → x = y
+  regularity     : ∀ x : S, (∃ y : S, y ∈ x) → ∃ y ∈ x, ∀ z ∈ x, z ∉ y
+  replacement    : FOReplacement S
+  choice         : AxiomOfChoice S
+  grothendieck   : GrothendiecksAxiom S
+
+end SetTheory
