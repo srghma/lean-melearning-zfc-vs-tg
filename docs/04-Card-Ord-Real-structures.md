@@ -1,6 +1,6 @@
 # CardOrdReal: the structures in mathematical notation
 
-Each section states what the Lean code defines. $\mathcal U_u$ denotes `Type u`. Intended meanings (ordinal values, ranges such as $\alpha<\Gamma_0$, limits of sequences) are standard mathematical readings and are not proved in Lean unless marked **Proved**.
+Each section states what the Lean code defines. $\mathcal{U}_u$ denotes `Type u`. Intended meanings (ordinal values, ranges such as $\alpha<\Gamma_0$, limits of sequences) are standard mathematical readings and are not proved in Lean unless marked **Proved**.
 
 ---
 
@@ -8,9 +8,9 @@ Each section states what the Lean code defines. $\mathcal U_u$ denotes `Type u`.
 
 ### 1.1 Cardinals as a quotient (`Cardinals/MiniMathlib`)
 
-$$\alpha \approx \beta \iff \exists\, e:\alpha \xrightarrow{\ \sim\ } \beta, \qquad \mathsf{Card}_u := \mathcal U_u/\!\approx\ :\ \mathcal U_{u+1}, \qquad \#\alpha := [\alpha]$$
+$$\alpha \approx \beta \iff \exists\, e:\alpha \xrightarrow{\ \sim\ } \beta, \qquad \mathsf{Card}_u := \mathcal{U}_u/\!\approx\ :\ \mathcal{U}_{u+1}, \qquad \#\alpha := [\alpha]$$
 
-$$0=\#\varnothing,\quad 1=\#\mathbf 1,\quad 2=\#\mathsf{Bool},\quad \aleph_0=\#\mathbb N$$
+$$0=\#\varnothing,\quad 1=\#\mathbf{1},\quad 2=\#\mathsf{Bool},\quad \aleph_0=\#\mathbb{N}$$
 
 $$\#\alpha+\#\beta=\#(\alpha\sqcup\beta),\qquad \#\alpha\cdot\#\beta=\#(\alpha\times\beta),\qquad \#\alpha^{\#\beta}=\#(\beta\to\alpha)$$
 
@@ -38,7 +38,7 @@ $$\varphi ::= x_i=x_j \mid x_i\in x_j \mid \neg\varphi \mid \varphi\wedge\varphi
 
 A nontrivial elementary embedding on a domain $D\subseteq V$ is a map $j:V\to V$ with $j[D]\subseteq D$ such that
 
-$$\forall\varphi\ \forall\bar a\in D^n:\ (D,\in)\models\varphi(j\bar a) \iff (D,\in)\models\varphi(\bar a), \qquad \exists x\in D:\ j(x)\ne x$$
+$$\forall\varphi\ \forall\bar{a}\in D^n:\ (D,\in)\models\varphi(j\bar{a}) \iff (D,\in)\models\varphi(\bar{a}), \qquad \exists x\in D:\ j(x)\ne x$$
 
 $\mathrm{Ord}(\alpha)$: $\alpha$ is transitive, $\in$ is a strict linear order on its elements, and each element is $\in$-accessible.
 
@@ -66,7 +66,7 @@ $$\mathrm{WellOrder}_u=\{(\alpha,\prec)\ :\ \prec \text{ irreflexive, transitive
 
 $$\mathsf{Ord}_u := \mathrm{WellOrder}_u/\cong$$
 
-$$0=\mathrm{ot}(\varnothing),\quad 1=\mathrm{ot}(\mathbf 1),\quad \omega=\mathrm{ot}(\mathbb N,<),\quad \mathrm{succ}(a)=a+1$$
+$$0=\mathrm{ot}(\varnothing),\quad 1=\mathrm{ot}(\mathbf{1}),\quad \omega=\mathrm{ot}(\mathbb{N},<),\quad \mathrm{succ}(a)=a+1$$
 
 $a+b$ is the order type of $\alpha\sqcup\beta$ with every element of $\alpha$ below every element of $\beta$.
 
@@ -78,11 +78,11 @@ $$a\le b\iff\exists f:\alpha\to\beta \text{ order-preserving and reflecting, wit
 
 The constructor (named `sup` in Lean) is a strict supremum, written $\mathrm{ssup}$ here:
 
-$$\mathrm{ssup}:\prod_{\iota:\mathcal U_u}(\iota\to\mathrm{POrd})\to\mathrm{POrd},\qquad \mathrm{ssup}_{i}f_i \text{ denotes the ordinal } \sup_i(f_i+1)$$
+$$\mathrm{ssup}:\prod_{\iota:\mathcal{U}_u}(\iota\to\mathrm{POrd})\to\mathrm{POrd},\qquad \mathrm{ssup}_{i}f_i \text{ denotes the ordinal } \sup_i(f_i+1)$$
 
 $$\mathrm{ssup}_{i\in I} f_i\le\mathrm{ssup}_{j\in J}g_j\iff\forall i\,\exists j,\ f_i\le g_j \qquad a<\mathrm{ssup}_j g_j\iff\exists j,\ a\le g_j$$
 
-$$0=\mathrm{ssup}\,\varnothing,\quad \mathrm{succ}(a)=\mathrm{ssup}\{a\},\quad \omega=\mathrm{ssup}_{n\in\mathbb N}\,n$$
+$$0=\mathrm{ssup}\,\varnothing,\quad \mathrm{succ}(a)=\mathrm{ssup}\{a\},\quad \omega=\mathrm{ssup}_{n\in\mathbb{N}}\,n$$
 
 $$a+\mathrm{ssup}_{i\in I}f_i=\mathrm{ssup}\big(\{a_k\}_{k}\cup\{a+f_i\}_{i\in I}\big)\quad\text{where } a=\mathrm{ssup}_k a_k$$
 
@@ -90,17 +90,17 @@ $$\mathsf{Ord}_u=\mathrm{POrd}/(a\le b\wedge b\le a)$$
 
 ### 2.3 Brouwer ordinals (`Ordinals/BrouwerOrdinal`)
 
-$$\mathcal O ::= 0 \mid \mathrm{S}(a)\mid\lim f\quad(f:\mathbb N\to\mathcal O)$$
+$$\mathcal{O} ::= 0 \mid \mathrm{S}(a)\mid\lim f\quad(f:\mathbb{N}\to\mathcal{O})$$
 
-| Operation | $b=0$ | $b=\mathrm S(c)$ | $b=\lim f$ |
+| Operation | $b=0$ | $b=\mathrm{S}(c)$ | $b=\lim f$ |
 |---|---|---|---|
-| $a+b$ | $a$ | $\mathrm S(a+c)$ | $\lim_n (a+f_n)$ |
+| $a+b$ | $a$ | $\mathrm{S}(a+c)$ | $\lim_n (a+f_n)$ |
 | $a\cdot b$ | $0$ | $a\cdot c+a$ | $\lim_n (a\cdot f_n)$ |
 | $a^b$ | $1$ | $a^c\cdot a$ | $\lim_n a^{f_n}$ |
 
 The power table gives the usual result for $a\ge1$.
 
-$$\frac{}{0\le b}\qquad\frac{a\le b}{\mathrm Sa\le\mathrm Sb}\qquad\frac{\mathrm Sa\le f_n}{\mathrm Sa\le\lim f}\qquad\frac{\forall n,\ f_n\le b}{\lim f\le b}\qquad a<b\iff \mathrm Sa\le b$$
+$$\frac{}{0\le b}\qquad\frac{a\le b}{\mathrm{S}a\le\mathrm{S}b}\qquad\frac{\mathrm{S}a\le f_n}{\mathrm{S}a\le\lim f}\qquad\frac{\forall n,\ f_n\le b}{\lim f\le b}\qquad a<b\iff \mathrm{S}a\le b$$
 
 $$\varepsilon_0=\lim(\omega,\ \omega^\omega,\ \omega^{\omega^\omega},\dots)$$
 
@@ -126,7 +126,7 @@ Ties are broken by $n$, then $c$. Addition follows the pattern of §2.4 with $\v
 
 ### 2.6 Buchholz notation (`Ordinals/BuchholzOrdinal`)
 
-$$\alpha = 0 \mid \psi_v(b)+t,\qquad v\in\mathbb N$$
+$$\alpha = 0 \mid \psi_v(b)+t,\qquad v\in\mathbb{N}$$
 
 $$1=\psi_0(0),\quad\omega=\psi_0(1),\quad\Omega_{n+1}=\psi_{n+1}(0),\quad\varepsilon_0=\psi_0(\Omega_1)$$
 
@@ -134,7 +134,7 @@ Principal terms are ordered lexicographically on $(v,b)$, then by the tail $t$. 
 
 The coefficient sets are
 
-$$G_u(0)=\varnothing,\qquad G_u(\psi_v(b)+t)=G_u(t)\cup\begin{cases}\{b\}\cup G_u(b)&u\le v\\\varnothing&v<u\end{cases}$$
+$$G_u(0)=\varnothing,\qquad G_u(\psi_v(b)+t)=G_u(t)\cup\begin{cases}\{b\}\cup G_u(b)&u\le v\\ \varnothing&v<u\end{cases}$$
 
 and $\psi_v(b)+t$ is in normal form iff $b,t$ are, $G_v(b)<b$, and the leading term of $t$ is at most $\psi_v(b)$.
 
@@ -158,9 +158,9 @@ Here $X=G\,B$ and $B$ begins at column $P_0(c)$. Multi-row expansion is not impl
 
 ### 3.1 Cauchy reals (`Reals/MiniMathlib`)
 
-$$\mathcal C=\{f:\mathbb N\to\mathbb Q\ :\ \forall\varepsilon>0\,\exists N\,\forall n\ge N,\ \lvert f_n-f_N\rvert<\varepsilon\}$$
+$$\mathcal{C}=\{f:\mathbb{N}\to\mathbb{Q}\ :\ \forall\varepsilon>0\,\exists N\,\forall n\ge N,\ \lvert f_n-f_N\rvert<\varepsilon\}$$
 
-$$f\sim g\iff\lim_{n}(f_n-g_n)=0,\qquad\mathbb R=\mathcal C/\!\sim$$
+$$f\sim g\iff\lim_{n}(f_n-g_n)=0,\qquad\mathbb{R}=\mathcal{C}/\!\sim$$
 
 $$[f]+[g]=[f+g],\qquad-[f]=[-f]$$
 
@@ -170,9 +170,9 @@ Multiplication is not implemented.
 
 ### 3.2 Dedekind cuts (`Reals/Dedekind`)
 
-A real is a set $L\subseteq\mathbb Q$ that is nonempty, proper, downward closed and has no maximum.
+A real is a set $L\subseteq\mathbb{Q}$ that is nonempty, proper, downward closed and has no maximum.
 
-$$\hat r=\{p: p<r\},\qquad x\le y\iff L_x\subseteq L_y,\qquad x<y\iff\exists q\in L_y\setminus L_x$$
+$$\hat{r}=\{p: p<r\},\qquad x\le y\iff L_x\subseteq L_y,\qquad x<y\iff\exists q\in L_y\setminus L_x$$
 
 $$L_{x+y}=\{p+q: p\in L_x,\ q\in L_y\},\qquad L_{\sup S}=\bigcup_{x\in S}L_x$$
 
@@ -180,17 +180,17 @@ where $S$ is nonempty and bounded above. Negation and multiplication are not imp
 
 ### 3.3 Regular sequences (`Reals/Computable`)
 
-$$x:\mathbb N\to\mathbb Q,\qquad n\le m\Rightarrow\lvert x_n-x_m\rvert\le 2^{-n}$$
+$$x:\mathbb{N}\to\mathbb{Q},\qquad n\le m\Rightarrow\lvert x_n-x_m\rvert\le 2^{-n}$$
 
 $$(-x)_n=-x_n,\qquad(x+y)_n=x_{n+1}+y_{n+1},\qquad x\equiv y\iff\forall n,\ \lvert x_n-y_n\rvert\le 2^{1-n}$$
 
-The file also iterates $r_0=1,\ r_{n+1}=\tfrac12(r_n+2/r_n)$ in $\mathbb Q$.
+The file also iterates $r_0=1,\ r_{n+1}=\tfrac{1}{2}(r_n+2/r_n)$ in $\mathbb{Q}$.
 
 ### 3.4 Regular sequences with LPO (`Reals/LPOReal`)
 
-$$\mathsf{LPO}:\ \forall f:\mathbb N\to\mathsf{Bool},\ (\exists n,\ f_n=\top)\vee(\forall n,\ f_n=\bot)$$
+$$\mathsf{LPO}:\ \forall f:\mathbb{N}\to\mathsf{Bool},\ (\exists n,\ f_n=\top)\vee(\forall n,\ f_n=\bot)$$
 
-$$\mathrm{Apart}_n(x)\iff\lvert x_{n+1}\rvert>\frac1{n+1}$$
+$$\mathrm{Apart}_n(x)\iff\lvert x_{n+1}\rvert>\frac{1}{n+1}$$
 
 $$\mathsf{LPO}\Rightarrow\big(\forall n,\neg\mathrm{Apart}_n(x)\big)\vee\big(\exists n,\ \mathrm{Apart}_n(x)\big)$$
 
@@ -198,11 +198,11 @@ In the second case, Lean splits on whether $x_{n+1}<0$. That this is the sign of
 
 ### 3.5 Binary cuts (`Reals/BinNatReal`)
 
-$$\mathbb P ::= 1 \mid 2p \mid 2p+1,\qquad \mathbb F=\mathbb P\times\mathbb P\ \ (a/b)$$
+$$\mathbb{P} ::= 1 \mid 2p \mid 2p+1,\qquad \mathbb{F}=\mathbb{P}\times\mathbb{P}\ \ (a/b)$$
 
-$$\frac ab\le\frac cd\iff ad\le cb,\qquad\frac ab+\frac cd=\frac{ad+cb}{bd}$$
+$$\frac{a}{b}\le\frac{c}{d}\iff ad\le cb,\qquad\frac{a}{b}+\frac{c}{d}=\frac{ad+cb}{bd}$$
 
-`HReal` is a proper lower set $L\subseteq\mathbb F$ with no maximum (it may be empty, giving $0$). A signed real is a pair $(p,n)$, read as $p-n$:
+`HReal` is a proper lower set $L\subseteq\mathbb{F}$ with no maximum (it may be empty, giving $0$). A signed real is a pair $(p,n)$, read as $p-n$:
 
 $$(p_1,n_1)\approx_{\oplus}(p_2,n_2)\iff p_1\oplus n_2=p_2\oplus n_1,\qquad-(p,n)=(n,p)$$
 
@@ -210,9 +210,9 @@ The addition $\oplus$ on `HReal` is a parameter and is not implemented.
 
 ### 3.6 Eudoxus reals (`Reals/EudoxusReal`)
 
-$$f:\mathbb Z\to\mathbb Z,\qquad\exists C\,\forall m,n,\ \lvert f(m+n)-f(m)-f(n)\rvert\le C$$
+$$f:\mathbb{Z}\to\mathbb{Z},\qquad\exists C\,\forall m,n,\ \lvert f(m+n)-f(m)-f(n)\rvert\le C$$
 
-$$f\sim g\iff\sup_n\lvert f(n)-g(n)\rvert<\infty,\qquad\mathbb R_E=\{\text{almost homomorphisms}\}/\!\sim$$
+$$f\sim g\iff\sup_n\lvert f(n)-g(n)\rvert<\infty,\qquad\mathbb{R}_E=\{\text{almost homomorphisms}\}/\!\sim$$
 
 $$(f+g)(n)=f(n)+g(n),\quad(-f)(n)=-f(n),\quad(f\cdot g)(n)=f(g(n))$$
 
@@ -224,7 +224,7 @@ Addition and order are defined on the quotient. Negation and multiplication are 
 
 Lean defines the partial sums $S_n$ and $\equiv$; the value $\mathrm{val}$ is only the intended meaning.
 
-$$d:\mathbb N\to\{-1,0,1\},\qquad\mathrm{val}(d)=\sum_{k\ge0}\frac{d_k}{2^{k+1}}\in[-1,1]$$
+$$d:\mathbb{N}\to\{-1,0,1\},\qquad\mathrm{val}(d)=\sum_{k\ge0}\frac{d_k}{2^{k+1}}\in[-1,1]$$
 
 $$S_n(d)=\sum_{k<n}\frac{d_k}{2^{k+1}},\qquad d\equiv e\iff\forall n,\ \lvert S_n(d)-S_n(e)\rvert\le 2^{1-n},\qquad(-d)_k=-d_k$$
 
@@ -242,7 +242,7 @@ $$\forall c_0,\dots,c_{d-1}\ (d \text{ odd})\ \exists r,\ r^d+c_{d-1}r^{d-1}+\do
 
 ## 4. Surreal numbers (`Surreal`)
 
-$$x=\{x^L\mid x^R\},\quad\text{with option families indexed by types in }\mathcal U_u$$
+$$x=\{x^L\mid x^R\},\quad\text{with option families indexed by types in }\mathcal{U}_u$$
 
 $$x\le y\iff\big(\forall x^L,\ \neg(y\le x^L)\big)\wedge\big(\forall y^R,\ \neg(y^R\le x)\big)$$
 
@@ -252,8 +252,8 @@ $$\mathrm{Numeric}(x)\iff\big(\forall x^L,x^R:\ x^L<x^R\big)\wedge\text{every op
 
 $$-x=\{-x^R\mid-x^L\}$$
 
-$$0=\{\mid\},\quad 1=\{0\mid\},\quad -1=\{\mid0\},\quad\tfrac12=\{0\mid1\}$$
+$$0=\{\mid\},\quad 1=\{0\mid\},\quad -1=\{\mid0\},\quad\tfrac{1}{2}=\{0\mid1\}$$
 
-$$\omega=\{0,1,2,\dots\mid\},\qquad\varepsilon=\{0\mid1,\tfrac12,\tfrac14,\dots\}$$
+$$\omega=\{0,1,2,\dots\mid\},\qquad\varepsilon=\{0\mid1,\tfrac{1}{2},\tfrac{1}{4},\dots\}$$
 
 Addition and multiplication are not implemented.
